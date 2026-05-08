@@ -1,0 +1,28 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    paths:
+        - src
+        - lang
+        - config
+
+    level: max
+
+    checkMissingReturnTypehint: true
+    checkMissingVarTagTypehint: true
+    checkGenericClassInNonGenericObjectType: true
+    checkMissingIterableValueType: true
+
+    treatPhpDocTypesAsCertain: false
+
+    reportMaybesInMethodSignatures: true
+    reportMaybesInPropertyPhpDocTypes: true
+
+    checkUninitializedProperties: true
+    checkExplicitMixed: true
+    checkTooWideReturnTypesInProtectedAndPublicMethods: true
+
+    ignoreErrors:
+        - '#Call to an undefined method Illuminate\\Database\\Eloquent\\Builder#'
+        - '#Call to an undefined method Illuminate\\Database\\Eloquent\\Relations\\.*#'

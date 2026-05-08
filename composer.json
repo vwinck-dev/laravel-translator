@@ -1,0 +1,85 @@
+{
+  "name": "vwinck-dev/laravel-translator",
+  "description": "Translation files and localization utilities for Laravel.",
+  "type": "library",
+  "keywords": [
+    "laravel",
+    "translator",
+    "translations",
+    "localization",
+    "i18n",
+    "l10n",
+    "language",
+    "lang",
+    "php",
+    "package",
+    "helpers",
+    "json-translations",
+    "translation-management",
+    "translation-files"
+  ],
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "V. Winck",
+      "email": "vwincknascimento@gmail.com",
+      "homepage": "https://github.com/vwinck-dev",
+      "role": "Tech Lead"
+    }
+  ],
+  "support": {
+    "source": "https://github.com/vwinck-dev/laravel-translator"
+  },
+  "require": {
+    "php": "^8.2",
+    "illuminate/support": "^12.0",
+    "monolog/monolog": "^3.10"
+  },
+  "require-dev": {
+    "fakerphp/faker": "^1.24.1",
+    "phpunit/phpunit": "^11.5.55",
+    "phpstan/phpstan": "^2.1.54",
+    "mockery/mockery": "^1.6.12",
+    "orchestra/testbench": "^10.11.0",
+    "friendsofphp/php-cs-fixer": "^3.95.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "LaravelTranslator\\": "src/"
+    },
+    "files": [
+      "src/Helpers/functions.php"
+    ]
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "LaravelTranslator\\Tests\\": "tests/"
+    }
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true,
+  "scripts": {
+    "test": "phpunit",
+    "test-coverage": "phpunit --coverage-html coverage"
+  },
+  "archive": {
+    "exclude": [
+      "/.github",
+      "/.gitlab",
+      "/.husky",
+      "/docker",
+      "/logs",
+      "/node_modules",
+      "/tests",
+      "/tmp",
+      "/.prettierrc",
+      "/package.json",
+      "/phpstan.neon",
+      "/pint.json",
+      "/phpunit.xml",
+      "/.prettierrcignore",
+      "/.dockerignore"
+    ]
+  },
+  "abandoned": false
+}

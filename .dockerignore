@@ -1,0 +1,53 @@
+# Git
+.git
+.gitignore
+
+# Dependencies
+node_modules
+vendor
+
+# IDE
+.idea
+.vscode
+
+# Environment
+.env
+.env.*
+
+# Logs
+logs
+*.log
+
+# Tests
+tests
+coverage
+.phpunit.cache
+.pest.cache
+.php-cs-fixer.cache
+
+# Docker
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# Documentation
+README.md
+CHANGELOG.md
+LICENSE
+
+# Build artifacts
+dist
+build
+
+# Husky
+.husky
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+tmp
+temp
+*.tmp
+*.bak

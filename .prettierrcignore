@@ -1,0 +1,8 @@
+*.php
+*.blade.php
+*.vue
+
+logs
+temp
+vendor
+node_modules

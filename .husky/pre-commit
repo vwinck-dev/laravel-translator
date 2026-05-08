@@ -1,0 +1,77 @@
+#!/usr/bin/env sh
+
+set -e
+
+CURRENT_BRANCH=$(git branch --show-current 2>/dev/null || echo "unknown")
+
+echo "Collecting staged files..."
+
+STAGED_FILES=$(git diff --cached --name-only --diff-filter=ACM)
+
+PHP_FILES=$(echo "$STAGED_FILES" | grep -E '\.php$' || true)
+PRETTIER_FILES=$(echo "$STAGED_FILES" | grep -E '\.(js|ts|json)$' || true)
+
+# ---- PHP (Pint) ----
+if [ -n "$PHP_FILES" ]; then
+    echo "Running PHP CS FIXER..."
+
+    ./vendor/bin/php-cs-fixer fix --quiet
+    printf "%s\0" $PHP_FILES | xargs -0 git add
+fi
+
+# ---- JS/TS/JSON (Prettier) ----
+if [ -n "$PRETTIER_FILES" ]; then
+    echo "Running Prettier..."
+
+    printf "%s\0" $PRETTIER_FILES | xargs -0 npx prettier --write
+    printf "%s\0" $PRETTIER_FILES | xargs -0 git add
+fi
+
+# ---- ESLint ----
+echo "Running ESLint..."
+
+npm run lint \
+    > logs/analysis/eslint.log 2>&1 || true
+
+# ---- PHPStan ----
+echo "Running PHPStan..."
+
+vendor/bin/phpstan analyse \
+    > logs/analysis/phpstan.log 2>&1 || true
+
+# ---- PHPUnit ----
+echo "Running PHPUnit..."
+
+PHPUNIT_FAILED=0
+
+vendor/bin/phpunit \
+    > logs/analysis/phpunit.log 2>&1 || PHPUNIT_FAILED=1
+
+# Block commits on protected branches if tests fail
+if [ "$PHPUNIT_FAILED" -eq 1 ]; then
+    if [ "$CURRENT_BRANCH" = "main" ] || [ "$CURRENT_BRANCH" = "develop" ]; then
+        echo ""
+        echo "❌ PHPUnit tests failed!"
+        echo ""
+        echo "Commits to protected branches require passing tests."
+        echo "Current branch: $CURRENT_BRANCH"
+        echo ""
+        echo "Check:"
+        echo " - logs/analysis/phpunit.log"
+        echo ""
+
+        exit 1
+    fi
+
+    echo ""
+    echo "⚠ PHPUnit tests failed, but commit is allowed on non-protected branches."
+    echo ""
+fi
+
+echo ""
+echo "Analysis logs saved to:"
+echo " - logs/analysis/eslint.log"
+echo " - logs/analysis/phpstan.log"
+echo " - logs/analysis/phpunit.log"
+echo ""
+echo "Pre-commit hook completed successfully!"

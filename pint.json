@@ -1,0 +1,677 @@
+{
+  "exclude": ["docker", "logs", "temp", "node_modules", "vendor"],
+  "preset": "psr12",
+  "rules": {
+    "align_multiline_comment": {
+      "comment_type": "phpdocs_only"
+    },
+    "array_indentation": true,
+    "array_syntax": {
+      "syntax": "short"
+    },
+    "assign_null_coalescing_to_coalesce_equal": true,
+    "attribute_block_no_spaces": true,
+    "binary_operator_spaces": {
+      "default": "single_space"
+    },
+    "blank_line_after_namespace": true,
+    "blank_line_after_opening_tag": true,
+    "blank_line_before_statement": {
+      "statements": [
+        "break",
+        "case",
+        "continue",
+        "declare",
+        "default",
+        "do",
+        "exit",
+        "for",
+        "foreach",
+        "goto",
+        "if",
+        "include",
+        "include_once",
+        "phpdoc",
+        "require",
+        "require_once",
+        "return",
+        "switch",
+        "throw",
+        "try",
+        "while",
+        "yield",
+        "yield_from"
+      ]
+    },
+    "blank_line_between_import_groups": true,
+    "blank_lines_before_namespace": {
+      "max_line_breaks": 2,
+      "min_line_breaks": 2
+    },
+    "braces": {
+      "allow_single_line_closure": true
+    },
+    "cast_spaces": {
+      "space": "single"
+    },
+    "class_attributes_separation": {
+      "elements": {
+        "const": "one",
+        "method": "one",
+        "property": "one"
+      }
+    },
+    "class_reference_name_casing": true,
+    "clean_namespace": true,
+    "combine_consecutive_issets": true,
+    "combine_consecutive_unsets": true,
+    "combine_nested_dirname": true,
+    "comment_to_phpdoc": {
+      "ignored_tags": []
+    },
+    "compact_nullable_type_declaration": true,
+    "compact_nullable_typehint": true,
+    "concat_space": {
+      "spacing": "one"
+    },
+    "constant_case": {
+      "case": "lower"
+    },
+    "control_structure_braces": true,
+    "control_structure_continuation_position": {
+      "position": "same_line"
+    },
+    "date_time_create_from_format_call": true,
+    "date_time_immutable": true,
+    "declare_equal_normalize": {
+      "space": "single"
+    },
+    "declare_parentheses": true,
+    "declare_strict_types": {
+      "preserve_existing_declaration": false
+    },
+    "dir_constant": true,
+    "echo_tag_syntax": {
+      "format": "short",
+      "long_function": "echo",
+      "shorten_simple_statements_only": true
+    },
+    "elseif": true,
+    "empty_loop_body": {
+      "style": "braces"
+    },
+    "empty_loop_condition": {
+      "style": "while"
+    },
+    "error_suppression": {
+      "mute_deprecation_error": true,
+      "noise_remaining_usages": false,
+      "noise_remaining_usages_exclude": []
+    },
+    "explicit_indirect_variable": true,
+    "explicit_string_variable": true,
+    "final_class": true,
+    "final_public_method_for_abstract_class": true,
+    "fopen_flag_order": true,
+    "fopen_flags": {
+      "b_mode": true
+    },
+    "full_opening_tag": true,
+    "fully_qualified_strict_types": {
+      "import_symbols": false,
+      "leading_backslash_in_global_namespace": false
+    },
+    "function_declaration": {
+      "closure_fn_spacing": "one",
+      "closure_function_spacing": "one",
+      "trailing_comma_single_line": false
+    },
+    "function_to_constant": {
+      "functions": ["get_called_class", "get_class", "get_class_this", "php_sapi_name", "phpversion", "pi"]
+    },
+    "function_typehint_space": true,
+    "get_class_to_class_keyword": true,
+    "global_namespace_import": {
+      "import_classes": true
+    },
+    "heredoc_indentation": {
+      "indentation": "start_plus_one"
+    },
+    "heredoc_to_nowdoc": true,
+    "implode_call": true,
+    "include": true,
+    "indentation_type": true,
+    "integer_literal_case": true,
+    "is_null": true,
+    "lambda_not_used_import": true,
+    "line_ending": true,
+    "linebreak_after_opening_tag": true,
+    "list_syntax": {
+      "syntax": "short"
+    },
+    "logical_operators": true,
+    "long_to_shorthand_operator": true,
+    "lowercase_cast": true,
+    "lowercase_keywords": true,
+    "lowercase_static_reference": true,
+    "magic_constant_casing": true,
+    "magic_method_casing": true,
+    "method_argument_space": {
+      "after_heredoc": false,
+      "attribute_placement": "standalone",
+      "keep_multiple_spaces_after_comma": false,
+      "on_multiline": "ensure_fully_multiline"
+    },
+    "method_chaining_indentation": true,
+    "modern_serialization_methods": true,
+    "modernize_types_casting": true,
+    "modifier_keywords": {
+      "elements": ["const", "method", "property"]
+    },
+    "multiline_comment_opening_closing": true,
+    "multiline_promoted_properties": {
+      "keep_blank_lines": false,
+      "minimum_number_of_parameters": 3
+    },
+    "multiline_string_to_heredoc": true,
+    "multiline_whitespace_before_semicolons": {
+      "strategy": "new_line_for_chained_calls"
+    },
+    "native_function_casing": true,
+    "native_type_declaration_casing": true,
+    "new_expression_parentheses": {
+      "use_parentheses": true
+    },
+    "new_with_braces": {
+      "anonymous_class": true,
+      "named_class": true
+    },
+    "new_with_parentheses": {
+      "anonymous_class": true,
+      "named_class": true
+    },
+    "no_alternative_syntax": {
+      "fix_non_monolithic_code": true
+    },
+    "no_binary_string": true,
+    "no_blank_lines_after_class_opening": true,
+    "no_blank_lines_after_phpdoc": true,
+    "no_blank_lines_before_namespace": false,
+    "no_break_comment": {
+      "comment_text": "no break"
+    },
+    "no_closing_tag": true,
+    "no_empty_comment": true,
+    "no_empty_phpdoc": true,
+    "no_empty_statement": true,
+    "no_extra_blank_lines": {
+      "tokens": [
+        "attribute",
+        "break",
+        "case",
+        "comma",
+        "continue",
+        "curly_brace_block",
+        "default",
+        "extra",
+        "parenthesis_brace_block",
+        "return",
+        "square_brace_block",
+        "switch",
+        "throw",
+        "use",
+        "use_trait"
+      ]
+    },
+    "no_homoglyph_names": true,
+    "no_leading_import_slash": true,
+    "no_leading_namespace_whitespace": true,
+    "no_null_property_initialization": true,
+    "no_php4_constructor": true,
+    "no_redundant_readonly_property": true,
+    "no_short_bool_cast": true,
+    "no_singleline_whitespace_before_semicolons": true,
+    "no_space_around_double_colon": true,
+    "no_spaces_after_function_name": true,
+    "no_spaces_around_offset": {
+      "positions": ["inside", "outside"]
+    },
+    "no_spaces_inside_parenthesis": true,
+    "no_superfluous_elseif": true,
+    "no_superfluous_phpdoc_tags": {
+      "allow_hidden_params": false,
+      "allow_mixed": false,
+      "allow_unused_params": false,
+      "remove_inheritdoc": false
+    },
+    "no_trailing_comma_in_list_call": true,
+    "no_trailing_comma_in_singleline": {
+      "elements": ["arguments", "array", "array_destructuring", "group_import"]
+    },
+    "no_trailing_comma_in_singleline_array": true,
+    "no_trailing_comma_in_singleline_function_call": true,
+    "no_trailing_whitespace": true,
+    "no_trailing_whitespace_in_comment": true,
+    "no_trailing_whitespace_in_string": true,
+    "no_unneeded_braces": {
+      "namespaces": false
+    },
+    "no_unneeded_control_parentheses": {
+      "statements": [
+        "break",
+        "clone",
+        "continue",
+        "echo_print",
+        "negative_instanceof",
+        "others",
+        "return",
+        "switch_case",
+        "yield",
+        "yield_from"
+      ]
+    },
+    "no_unneeded_curly_braces": {
+      "namespaces": false
+    },
+    "no_unneeded_final_method": {
+      "private_methods": true
+    },
+    "no_unneeded_import_alias": true,
+    "no_unset_cast": true,
+    "no_unused_imports": true,
+    "no_useless_concat_operator": {
+      "juggle_simple_strings": false
+    },
+    "no_useless_else": true,
+    "no_useless_nullsafe_operator": true,
+    "no_useless_printf": true,
+    "no_useless_return": true,
+    "no_useless_sprintf": true,
+    "no_whitespace_in_blank_line": true,
+    "not_operator_with_space": true,
+    "nullable_type_declaration": {
+      "syntax": "question_mark"
+    },
+    "object_operator_without_whitespace": true,
+    "operator_linebreak": {
+      "only_booleans": false,
+      "position": "beginning"
+    },
+    "ordered_attributes": {
+      "sort_algorithm": "alpha"
+    },
+    "ordered_class_elements": {
+      "order": [
+        "use_trait",
+        "case",
+        "constant_public",
+        "constant_protected",
+        "constant_private",
+        "property_public",
+        "property_protected",
+        "property_private",
+        "construct",
+        "destruct",
+        "magic",
+        "phpunit",
+        "method_public",
+        "method_protected",
+        "method_private"
+      ],
+      "sort_algorithm": "alpha"
+    },
+    "ordered_imports": {
+      "sort_algorithm": "alpha"
+    },
+    "ordered_interfaces": {
+      "case_sensitive": false,
+      "direction": "ascend",
+      "order": "alpha"
+    },
+    "ordered_traits": {
+      "case_sensitive": false
+    },
+    "ordered_types": {
+      "sort_algorithm": "alpha"
+    },
+    "php_unit_assert_new_names": true,
+    "php_unit_attributes": {
+      "keep_annotations": false
+    },
+    "php_unit_construct": {
+      "assertions": ["assertEquals", "assertNotEquals", "assertNotSame", "assertSame"]
+    },
+    "php_unit_data_provider_method_order": {
+      "placement": "after"
+    },
+    "php_unit_data_provider_name": {
+      "prefix": "provide",
+      "suffix": "Cases"
+    },
+    "php_unit_data_provider_return_type": true,
+    "php_unit_data_provider_static": {
+      "force": false
+    },
+    "php_unit_dedicate_assert": {
+      "target": "newest"
+    },
+    "php_unit_dedicate_assert_internal_type": {
+      "target": "newest"
+    },
+    "php_unit_expectation": {
+      "target": "newest"
+    },
+    "php_unit_fqcn_annotation": true,
+    "php_unit_internal_class": {
+      "types": ["abstract", "final", "normal"]
+    },
+    "php_unit_method_casing": {
+      "case": "camel_case"
+    },
+    "php_unit_mock": {
+      "target": "newest"
+    },
+    "php_unit_mock_short_will_return": true,
+    "php_unit_namespaced": {
+      "target": "newest"
+    },
+    "php_unit_no_expectation_annotation": {
+      "target": "newest"
+    },
+    "php_unit_set_up_tear_down_visibility": true,
+    "php_unit_size_class": {
+      "group": "large"
+    },
+    "php_unit_strict": {
+      "assertions": ["assertAttributeEquals", "assertAttributeNotEquals", "assertEquals", "assertNotEquals"]
+    },
+    "php_unit_test_annotation": {
+      "style": "prefix"
+    },
+    "php_unit_test_class_requires_covers": true,
+    "phpdoc_add_missing_param_annotation": {
+      "only_untyped": true
+    },
+    "phpdoc_align": {
+      "align": "vertical",
+      "spacing": 1,
+      "tags": [
+        "param",
+        "phpstan-assert",
+        "phpstan-assert-if-false",
+        "phpstan-assert-if-true",
+        "phpstan-param",
+        "phpstan-property",
+        "phpstan-property-read",
+        "phpstan-property-write",
+        "property",
+        "property-read",
+        "property-write",
+        "psalm-assert",
+        "psalm-assert-if-false",
+        "psalm-assert-if-true",
+        "psalm-param",
+        "psalm-param-out",
+        "psalm-property",
+        "psalm-property-read",
+        "psalm-property-write"
+      ]
+    },
+    "phpdoc_annotation_without_dot": true,
+    "phpdoc_array_type": true,
+    "phpdoc_indent": true,
+    "phpdoc_inline_tag_normalizer": {
+      "tags": ["example", "id", "inheritdoc", "inheritdocs", "internal", "link", "source", "toc", "tutorial"]
+    },
+    "phpdoc_line_span": {
+      "case": "single",
+      "class": "multi",
+      "const": "single",
+      "method": "multi",
+      "other": "single",
+      "property": "single",
+      "trait_import": "single"
+    },
+    "phpdoc_no_access": true,
+    "phpdoc_no_alias_tag": {
+      "replacements": {
+        "link": "see",
+        "property-read": "property",
+        "property-write": "property",
+        "type": "var"
+      }
+    },
+    "phpdoc_no_empty_return": true,
+    "phpdoc_no_package": true,
+    "phpdoc_no_useless_inheritdoc": true,
+    "phpdoc_order": {
+      "order": ["param", "throws", "return"]
+    },
+    "phpdoc_order_by_value": {
+      "annotations": [
+        "author",
+        "covers",
+        "coversNothing",
+        "dataProvider",
+        "depends",
+        "group",
+        "internal",
+        "method",
+        "mixin",
+        "property",
+        "property-read",
+        "property-write",
+        "requires",
+        "throws",
+        "uses"
+      ]
+    },
+    "phpdoc_param_order": true,
+    "phpdoc_return_self_reference": {
+      "replacements": {
+        "$self": "self",
+        "$static": "static",
+        "@self": "self",
+        "@static": "static",
+        "@this": "$this",
+        "this": "$this"
+      }
+    },
+    "phpdoc_scalar": {
+      "types": ["boolean", "callback", "double", "integer", "never-return", "never-returns", "no-return", "real", "str"]
+    },
+    "phpdoc_separation": {
+      "groups": [
+        ["author", "copyright", "license"],
+        ["category", "package", "subpackage"],
+        ["deprecated", "link", "see", "since"],
+        ["property", "property-read", "property-write"]
+      ]
+    },
+    "phpdoc_single_line_var_spacing": true,
+    "phpdoc_summary": true,
+    "phpdoc_tag_casing": {
+      "tags": ["inheritDoc"]
+    },
+    "phpdoc_tag_type": {
+      "tags": {
+        "api": "annotation",
+        "author": "annotation",
+        "copyright": "annotation",
+        "deprecated": "annotation",
+        "example": "annotation",
+        "global": "annotation",
+        "inheritDoc": "annotation",
+        "internal": "annotation",
+        "license": "annotation",
+        "method": "annotation",
+        "package": "annotation",
+        "param": "annotation",
+        "property": "annotation",
+        "return": "annotation",
+        "see": "annotation",
+        "since": "annotation",
+        "throws": "annotation",
+        "todo": "annotation",
+        "uses": "annotation",
+        "var": "annotation",
+        "version": "annotation"
+      }
+    },
+    "phpdoc_trim": true,
+    "phpdoc_trim_consecutive_blank_line_separation": true,
+    "phpdoc_types": {
+      "groups": ["alias", "meta", "simple"]
+    },
+    "phpdoc_types_no_duplicates": true,
+    "phpdoc_types_order": {
+      "case_sensitive": false,
+      "null_adjustment": "always_first",
+      "sort_algorithm": "alpha"
+    },
+    "phpdoc_var_annotation_correct_order": true,
+    "phpdoc_var_without_name": true,
+    "protected_to_private": true,
+    "regular_callable_call": true,
+    "return_assignment": true,
+    "return_type_declaration": {
+      "space_before": "none"
+    },
+    "self_accessor": true,
+    "self_static_accessor": true,
+    "semicolon_after_instruction": true,
+    "short_scalar_cast": true,
+    "simple_to_complex_string_variable": true,
+    "simplified_if_return": true,
+    "simplified_null_return": true,
+    "single_blank_line_at_eof": true,
+    "single_class_element_per_statement": {
+      "elements": ["const", "property"]
+    },
+    "single_line_after_imports": true,
+    "single_line_comment_spacing": true,
+    "single_line_empty_body": true,
+    "single_line_throw": false,
+    "single_quote": {
+      "strings_containing_single_quote_chars": false
+    },
+    "single_space_around_construct": {
+      "constructs_contain_a_single_space": ["yield_from"],
+      "constructs_followed_by_a_single_space": [
+        "abstract",
+        "as",
+        "attribute",
+        "break",
+        "case",
+        "catch",
+        "class",
+        "clone",
+        "comment",
+        "const",
+        "const_import",
+        "continue",
+        "do",
+        "echo",
+        "else",
+        "elseif",
+        "enum",
+        "extends",
+        "final",
+        "finally",
+        "for",
+        "foreach",
+        "function",
+        "function_import",
+        "global",
+        "goto",
+        "if",
+        "implements",
+        "include",
+        "include_once",
+        "instanceof",
+        "insteadof",
+        "interface",
+        "match",
+        "named_argument",
+        "namespace",
+        "new",
+        "open_tag_with_echo",
+        "php_doc",
+        "php_open",
+        "print",
+        "private",
+        "private_set",
+        "protected",
+        "protected_set",
+        "public",
+        "public_set",
+        "readonly",
+        "require",
+        "require_once",
+        "return",
+        "static",
+        "switch",
+        "throw",
+        "trait",
+        "try",
+        "type_colon",
+        "use",
+        "use_lambda",
+        "use_trait",
+        "var",
+        "while",
+        "yield",
+        "yield_from"
+      ],
+      "constructs_preceded_by_a_single_space": ["as", "else", "elseif", "use_lambda"]
+    },
+    "single_trait_insert_per_statement": true,
+    "space_after_semicolon": {
+      "remove_in_empty_for_expressions": false
+    },
+    "spaces_inside_parentheses": {
+      "space": "none"
+    },
+    "standardize_increment": true,
+    "standardize_not_equals": true,
+    "statement_indentation": {
+      "stick_comment_to_next_continuous_control_statement": false
+    },
+    "strict_comparison": true,
+    "strict_param": true,
+    "string_length_to_empty": true,
+    "string_line_ending": true,
+    "stringable_for_to_string": true,
+    "switch_case_semicolon_to_colon": true,
+    "switch_case_space": true,
+    "switch_continue_to_break": true,
+    "ternary_operator_spaces": true,
+    "ternary_to_elvis_operator": true,
+    "ternary_to_null_coalescing": true,
+    "trailing_comma_in_multiline": {
+      "elements": ["arrays"]
+    },
+    "type_declaration_spaces": {
+      "elements": ["constant", "function", "property"]
+    },
+    "types_spaces": {
+      "space": "none"
+    },
+    "unary_operator_spaces": {
+      "only_dec_inc": false
+    },
+    "use_arrow_functions": true,
+    "visibility_required": {
+      "elements": ["const", "method", "property"]
+    },
+    "void_return": {
+      "fix_lambda": true
+    },
+    "yoda_style": {
+      "always_move_variable": false,
+      "equal": true,
+      "identical": true,
+      "less_and_greater": null
+    }
+  }
+}

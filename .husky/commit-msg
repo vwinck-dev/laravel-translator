@@ -1,0 +1,68 @@
+#!/usr/bin/env sh
+
+commit_msg=$(cat "$1")
+
+# Current branch
+current_branch=$(git branch --show-current 2>/dev/null || echo "unknown")
+
+# Allowed characters (ASCII only, no accents)
+allowed_chars="[a-zA-Z0-9 .,_:-]"
+
+# Semantic commit pattern (restricted charset)
+semantic_pattern="^(feature|fix|refactor|test|docs|style|chore|wip)(\([a-zA-Z0-9_-]+\))?(!)?: ${allowed_chars}+$"
+
+# Version merge pattern (restricted charset)
+version_pattern="^v[0-9]+\.[0-9]+\.[0-9]+(-(alpha|beta|rc)\.[0-9]+)? - ${allowed_chars}+$"
+
+# Prevent WIP commits on protected branches
+if echo "$commit_msg" | grep -Eq "^wip(\([a-zA-Z0-9_-]+\))?(!)?:"; then
+  if [ "$current_branch" = "main" ] || [ "$current_branch" = "develop" ]; then
+    echo ""
+    echo "❌ WIP commits are not allowed on protected branches!"
+    echo ""
+    echo "Current branch: $current_branch"
+    echo "Allowed only on feature/fix/chore branches."
+    echo ""
+    exit 1
+  fi
+fi
+
+# Validate semantic commit
+if echo "$commit_msg" | grep -Eq "$semantic_pattern"; then
+  exit 0
+fi
+
+# Validate version commit
+if echo "$commit_msg" | grep -Eq "$version_pattern"; then
+  exit 0
+fi
+
+echo ""
+echo "❌ Invalid commit message!"
+echo ""
+echo "🚫 Only ASCII characters are allowed (no accents or special symbols)."
+echo ""
+echo "Allowed formats:"
+echo ""
+echo "1. Semantic commits:"
+echo "   type(scope): description"
+echo ""
+echo "2. Version commits (merge):"
+echo "   vX.Y.Z(-alpha|beta|rc.N) - description"
+echo ""
+echo "Valid examples:"
+echo "  feature(auth): add login"
+echo "  feature!: remove legacy API"
+echo "  fix(api): resolve 500 error"
+echo "  refactor(service): improve structure"
+echo "  docs(readme): update instructions"
+echo "  style(css): adjust layout"
+echo "  test(unit): add tests"
+echo "  chore: general cleanup"
+echo "  wip: work in progress"
+echo ""
+echo "  v1.2.0-alpha.1 - add login"
+echo "  v2.0.0 - general breaking changes"
+echo ""
+
+exit 1

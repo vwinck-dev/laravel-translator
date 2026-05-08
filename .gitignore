@@ -1,0 +1,63 @@
+# Dependencies
+/vendor
+/node_modules
+
+# Composer
+composer.lock
+
+# NPM
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Coverage
+coverage
+.phpunit.cache
+.php-cs-fixer.cache
+
+# Testing
+/.pest.cache
+
+# Docker
+docker-compose.override.yml
+
+# Laravel cache
+/bootstrap/cache/*.php
+/bootstrap/cache/packages.php
+/bootstrap/cache/services.php
+
+# Build artifacts
+/dist
+/build
+
+# Husky
+.husky/_
+
+# Temporary files
+*.tmp
+*.temp
+
+# Generated translations
+lang/*.backup.json
+
+# Misc
+*.bak
+*.tmp

@@ -1,0 +1,71 @@
+services:
+  app:
+    container_name: laravel-translator-app
+    build:
+      context: ./
+      dockerfile: docker/app/Dockerfile
+    ports:
+      - 9000:9000
+      - 9003:9003
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      - database
+      - redis
+    networks:
+      - laravel_translator_network
+
+  database:
+    image: mysql:latest
+    container_name: laravel-translator-database
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: local_laravel_translator_database
+      MYSQL_USER: local_laravel_translator_user
+      MYSQL_PASSWORD: password
+    ports:
+      - 3306:3306
+    volumes:
+      - mysql_data:/var/lib/mysql
+    restart: always
+    networks:
+      - laravel_translator_network
+
+  redis:
+    image: redis:7-alpine
+    container_name: laravel-translator-redis
+    ports:
+      - 6379:6379
+    volumes:
+        - redis_data:/data
+    restart: always
+    networks:
+      - laravel_translator_network
+    command: redis-server --appendonly yes
+
+  scheduler:
+    container_name: laravel-translator-scheduler
+    build:
+      context: ./
+      dockerfile: docker/app/development/Dockerfile
+    command: php artisan schedule:work
+    env_file:
+      - ./.env
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      - app
+      - database
+      - redis
+    networks:
+      - laravel_translator_network
+    environment:
+      - CONTAINER_ROLE=scheduler
+
+networks:
+  laravel_translator_network:
+    driver: bridge
+
+volumes:
+  mysql_data:
+  redis_data:
