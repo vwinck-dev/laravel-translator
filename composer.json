@@ -31,7 +31,7 @@
     "source": "https://github.com/vwinck-dev/laravel-translator"
   },
   "require": {
-    "php": "^8.2",
+    "php": "^8.1",
     "illuminate/support": "^12.0",
     "monolog/monolog": "^3.10"
   },

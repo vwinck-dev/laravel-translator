@@ -1,6 +1,6 @@
-<h1 align="center"># Laravel Translator (WORK IN PROGRESS)</h1>
+<h1 align="center">Laravel Translator (WORK IN PROGRESS)</h1>
 <p align="center">
-  <a href="https://packagist.org/packages/vwinck/laravel-translations">
+  <a href="https://packagist.org/packages/vwinck-dev/laravel-translations">
     <img src="https://img.shields.io/packagist/v/vwinck-dev/laravel-translator?color=f28d1a&style=flat-square" alt="Packagist Version">
   </a>
   <a href="https://packagist.org/packages/vwinck-dev/laravel-translator">
@@ -15,25 +15,25 @@
 </p>
 
 <p align="center">
-  Translation files and localization utilities for Laravel — publish, manage and extend your app's translations with a single Artisan command.
+  Translation files and localization utilities for Laravel - publish, manage and extend your app's translations with a single Artisan command.
 </p>
 
 ---
 
 ## Features
 
-- **Auto-discovery** — zero configuration, works out of the box with Laravel's package system
-- **Artisan integration** — publish and update translations via `lang:update`
-- **JSON-based** — simple, human-readable translation files
-- **Multi-locale** — grow your supported languages incrementally
-- **CI/CD ready** — version-controlled translations that fit neatly into automated pipelines
+- **Auto-discovery** - zero configuration, works out of the box with Laravel's package system
+- **Artisan integration** - publish and update translations via `lang:update`
+- **JSON-based** - simple, human-readable translation files
+- **Multi-locale** - grow your supported languages incrementally
+- **CI/CD ready** - version-controlled translations that fit neatly into automated pipelines
 
 ---
 
 ## Requirements
 
 - PHP **8.1+**
-- Laravel **10.x** or **11.x**
+- Laravel ^**10.x**
 
 ---
 
@@ -82,7 +82,7 @@ lang/
 └── pt_BR.json    # Portuguese (Brazil)
 ```
 
-Each file is a flat JSON map of the original string to its translation — compatible with Laravel's `__()` and `trans()` helpers out of the box.
+Each file is a flat JSON map of the original string to its translation - compatible with Laravel's `__()` and `trans()` helpers out of the box.
 
 ---
 
@@ -134,4 +134,4 @@ Please follow the existing file naming conventions and ensure your JSON is valid
 
 ## License
 
-Distributed under the [MIT License](https://opensource.org/license/mit). © vwinck
+Distributed under the [MIT License](https://opensource.org/license/mit). © vwinck-dev
